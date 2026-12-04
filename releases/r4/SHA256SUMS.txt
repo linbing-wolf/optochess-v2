@@ -1,4 +1,5 @@
 8e98fb5f984b754f1d5a8c68bb06594a10a1e1b66e5e37332d18166cda171fd6  drc-r4-reopened.json
+54c54db81745fc9b7b349cf8f595e11c3e78d84455f4e44d5c883807b608f77c  jlcpcb-stock-2026-12-04.json
 5b41a5f7b518c76a7a000943912d033b92012cafea7b27c680c8b3f7d66dcda2  module-carrier.net
 4549b552ce0ce24e30b61a15f0cf8a81707dc711d9405f8254187dd93043ae87  optochess-v2-module-r4-back.png
 03190ac02a1649099de97bef1629d871f8170f20bb999060ccb95ca17e455f9a  optochess-v2-module-r4-bom.xlsx
@@ -7,4 +8,5 @@ a51967e5fc29ef4b1096e18251b05f5f6f0cf5eb6fc9b118b7076f7df9555b7f  optochess-v2-m
 3a8460199602333f67bc55e27b20db31088ef9e8dbaffebce4bd79c5a34f5c6a  optochess-v2-module-r4-model.zip
 0e52f250d48ca02f9204ef84cd06c62c1f8ba8efd4db5f219b329edc7338bac1  optochess-v2-module-r4-outline.png
 9069ac0a2b84e0102d5965ba0f90d19da3e9956c7f3eefa4162137ed021866e6  optochess-v2-module-r4-pnp.xlsx
+8fee379989627766ef0f8877bbb272628e5982d2dc9a4099db3fd2f22862c09e  part-substitution-audit.json
 dae44b84e4bc5c35f0ee263fa5c31d0359f8ab1f6da1ffafb07e76041794369a  pin-and-hole-audit.json

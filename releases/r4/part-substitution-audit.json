@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-04T17:09:57+08:00",
+  "source": "https://cart.jlcpcb.com/shoppingCart/smtGood/getComponentDetail",
+  "original": "C717054 query returned HTTP 500 and is unresolved",
+  "alternative": "C2869734",
+  "evidence": {
+    "model": "LM66100DCKR",
+    "stockCount": 40039,
+    "overseasStockCount": 40039,
+    "assemblyProcess": "SMT",
+    "componentStatus": "yes"
+  },
+  "footprintComparison": {
+    "commonPadPitchMil": 51.18,
+    "originalPadSizeMil": [
+      14.331,
+      34.094
+    ],
+    "alternativePadSizeMil": [
+      13.78,
+      33.465
+    ],
+    "originalFullHeightMil": 103.614,
+    "alternativeFullHeightMil": 125.394,
+    "difference": "SC-70-6 pitch agrees. Pad size and courtyard/body geometry differ, so C2869734 must not be written as a drop-in substitution without a revised footprint, copper clearance and re-export."
+  }
+}

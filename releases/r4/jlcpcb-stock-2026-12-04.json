@@ -1,0 +1,180 @@
+{
+  "checkedAt": "2026-12-04T17:09:57+08:00",
+  "source": "https://cart.jlcpcb.com/shoppingCart/smtGood/getComponentDetail",
+  "parts": [
+    {
+      "code": "C157972",
+      "result": "found",
+      "model": "B8B-XH-A(LF)(SN)",
+      "stockCount": 42459,
+      "overseasStockCount": 42459,
+      "library": "expand",
+      "assembly": false,
+      "mode": "manualWeld",
+      "process": "THT",
+      "status": "yes"
+    },
+    {
+      "code": "C1591",
+      "result": "found",
+      "model": "CL10B104KB8NNNC",
+      "stockCount": 3105172,
+      "overseasStockCount": 3105172,
+      "library": "expand",
+      "assembly": false,
+      "mode": "smtWeld",
+      "process": "SMT",
+      "status": "yes"
+    },
+    {
+      "code": "C160389",
+      "result": "found",
+      "model": "BM03B-SRSS-TB(LF)(SN)",
+      "stockCount": 7002,
+      "overseasStockCount": 7002,
+      "library": "expand",
+      "assembly": false,
+      "mode": "smtWeld",
+      "process": "SMT",
+      "status": "yes"
+    },
+    {
+      "code": "C17313",
+      "result": "found",
+      "model": "MF-MSMF050-2",
+      "stockCount": 96176,
+      "overseasStockCount": 96176,
+      "library": "expand",
+      "assembly": false,
+      "mode": "smtWeld",
+      "process": "SMT",
+      "status": "yes"
+    },
+    {
+      "code": "C1855726",
+      "result": "found",
+      "model": "TPD2E2U06DCKR",
+      "stockCount": 3876,
+      "overseasStockCount": 3876,
+      "library": "expand",
+      "assembly": false,
+      "mode": "smtWeld",
+      "process": "SMT",
+      "status": "yes"
+    },
+    {
+      "code": "C22775",
+      "result": "found",
+      "model": "0603WAF1000T5E",
+      "stockCount": 13971345,
+      "overseasStockCount": 13971345,
+      "library": "base",
+      "assembly": false,
+      "mode": "smtWeld",
+      "process": "SMT",
+      "status": "yes"
+    },
+    {
+      "code": "C22787",
+      "result": "found",
+      "model": "0603WAF1200T5E",
+      "stockCount": 2985533,
+      "overseasStockCount": 2985533,
+      "library": "base",
+      "assembly": false,
+      "mode": "smtWeld",
+      "process": "SMT",
+      "status": "yes"
+    },
+    {
+      "code": "C2883998",
+      "result": "found",
+      "model": "X6521FV-2x25-C85D32",
+      "stockCount": 349,
+      "overseasStockCount": 349,
+      "library": "expand",
+      "assembly": false,
+      "mode": "manualWeld",
+      "process": "THT",
+      "status": "yes"
+    },
+    {
+      "code": "C395684",
+      "result": "found",
+      "model": "DB2ERC-3.81-2P-GN",
+      "stockCount": 12717,
+      "overseasStockCount": 12717,
+      "library": "expand",
+      "assembly": false,
+      "mode": "manualWeld",
+      "process": "THT",
+      "status": "yes"
+    },
+    {
+      "code": "C395690",
+      "result": "found",
+      "model": "DB2ERC-3.81-3P-GN",
+      "stockCount": 20443,
+      "overseasStockCount": 20443,
+      "library": "expand",
+      "assembly": false,
+      "mode": "manualWeld",
+      "process": "THT",
+      "status": "yes"
+    },
+    {
+      "code": "C40877",
+      "result": "found",
+      "model": "2.54-1*6PFemale",
+      "stockCount": 96253,
+      "overseasStockCount": 96253,
+      "library": "expand",
+      "assembly": false,
+      "mode": "manualWeld",
+      "process": "THT",
+      "status": "yes"
+    },
+    {
+      "code": "C54876734",
+      "result": "found",
+      "model": "PM2.54-1x5PWZ-H8.5",
+      "stockCount": 1000,
+      "overseasStockCount": 1000,
+      "library": "expand",
+      "assembly": false,
+      "mode": "manualWeld",
+      "process": "THT",
+      "status": "yes"
+    },
+    {
+      "code": "C717054",
+      "result": "unverified",
+      "responseCode": 500,
+      "message": "System error. Please try again later."
+    },
+    {
+      "code": "C9141",
+      "result": "found",
+      "model": "2.54-2*6PBent Header",
+      "stockCount": 2634,
+      "overseasStockCount": 2634,
+      "library": "expand",
+      "assembly": false,
+      "mode": "manualWeld",
+      "process": "THT",
+      "status": "yes"
+    },
+    {
+      "code": "C98732",
+      "result": "found",
+      "model": "XT60PW-M",
+      "stockCount": 131194,
+      "overseasStockCount": 131194,
+      "library": "expand",
+      "assembly": false,
+      "mode": "manualWeld",
+      "process": "THT",
+      "status": "yes"
+    }
+  ]
+}
