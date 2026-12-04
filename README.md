@@ -109,6 +109,8 @@ lceda-pro open --path "$PWD/hardware/optochess-v2/optochess-v2.eprj3" --headless
 
 脚本和参数说明见 [`cli/README.md`](cli/README.md)。重开后验收当前版：
 
+模块接线逐脚表见 [`docs/module-connector-pinout.md`](docs/module-connector-pinout.md)。
+
 ```powershell
 $sid = "<sessionId>"
 lceda-pro invoke --session $sid --code-file cli/verify_module_carrier.js
