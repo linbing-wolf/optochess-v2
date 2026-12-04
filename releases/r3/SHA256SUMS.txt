@@ -1,0 +1,8 @@
+097884be4be47256093ef3c4e9b47d33c894b5e49534d45954503a7100c3cafc  optochess-v2-100-r3-back.png
+94b3a99cb0134c57c1db888c374702db938a470ed4a9145f49637af8d6012e47  optochess-v2-100-r3-bom.xlsx
+53200d724e752e3baa1b3c8c10dd26505b745b3d83f78212b2bcf35d8e51b14e  optochess-v2-100-r3-front.png
+9ae3e713984a34c4e5fed33be9ba7f22e676ff7fec110415bd6cf96d53584b6f  optochess-v2-100-r3-gerber.zip
+580e0ebdfe40c775bed5402fac00eb580bb3f7df3aa956708d803be6c03fc598  optochess-v2-100-r3-model.zip
+30d62f3c6cd5e594de71b892989220a248da014df4d1fad7b1c9a4cdcec787bb  optochess-v2-100-r3-outline.png
+7e27a2dc2c98dc14659def7d792aa487dbb4cdd0db3bec094171287703b0bc80  optochess-v2-100-r3-pnp.xlsx
+

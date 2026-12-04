@@ -1,0 +1,341 @@
+[
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "359c2da3c14dbf45",
+        "sheet": "40464bd687f54bf5",
+        "name": "PB11_USART3_RX"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "6d4eb397cb1b0076",
+        "sheet": "40464bd687f54bf5",
+        "name": "F407_TX"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "NETOBJECTONGRID",
+    "primitives": [
+      {
+        "primitiveId": "95f186b9f912b6d0",
+        "sheet": "40464bd687f54bf5",
+        "name": "GND"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "CHECKFLOATPIN",
+    "primitives": [
+      {
+        "primitiveId": "4383d6067896920d-e5",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "1"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e9",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "50"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e13",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "3"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e17",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "48"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e21",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "5"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e25",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "46"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e29",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "7"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e33",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "44"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e37",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "9"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e41",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "42"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e45",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "11"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e49",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "40"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e53",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "13"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e57",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "38"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e61",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "15"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e65",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "36"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e69",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "17"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e73",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "34"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e77",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "19"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e81",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "32"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e85",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "21"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e89",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "30"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e93",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "23"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e97",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "28"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e101",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "25"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e113",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "24"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e117",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "29"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e121",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "22"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e125",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "31"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e129",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "20"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "CHECKFLOATPIN",
+    "primitives": [
+      {
+        "primitiveId": "4383d6067896920d-e133",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "33"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e137",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "18"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e141",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "35"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e145",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "16"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e149",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "37"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e153",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "14"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e157",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "39"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e161",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "12"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e165",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "41"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e169",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "10"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e173",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "43"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e177",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "8"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e181",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "45"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e185",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "6"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e189",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "47"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e193",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "4"
+      },
+      {
+        "primitiveId": "4383d6067896920d-e197",
+        "sheet": "40464bd687f54bf5",
+        "designator": "JP2",
+        "name": "49"
+      },
+      {
+        "primitiveId": "350897f9d0210704-e15",
+        "sheet": "40464bd687f54bf5",
+        "designator": "J1",
+        "name": "4"
+      },
+      {
+        "primitiveId": "350897f9d0210704-e19",
+        "sheet": "40464bd687f54bf5",
+        "designator": "J1",
+        "name": "5"
+      }
+    ]
+  }
+]
