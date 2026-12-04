@@ -50,11 +50,11 @@
         { "number": 3, "net": "CAN_H", "x": 70, "y": 88.459 }
       ]
     },
-    "moduleEnvelope": { "width": 14, "height": 47, "left": 62, "top": 50 },
+    "moduleEnvelope": { "width": 47, "height": 14, "left": 27, "top": 69 },
     "provisionalAdapterOutline": {
-      "points": [[62, 48], [88, 48], [88, 92], [76, 92], [76, 96], [62, 96]],
-      "note": "Right-side rigid strip: left edge X=62 clears J11; right section stops at Y=92 to clear J12; the X=62-76 tab reaches Y=96 to support relocated J10. The outline still needs the module's measured hole pattern and support height."
+      "points": [[27, 67], [88, 67], [88, 92], [78, 92], [78, 96], [64, 96], [64, 83], [27, 83]],
+      "note": "L-shaped rigid adapter: X=27-79/Y=67-83 carries the 47x14 module and clears J4/J11/J13; the X=64-88 right leg carries J9/J10; the X=78-88/Y=92-96 notch clears J12. Module hole pattern and support height are still unverified."
     },
-    "note": "J10 moved to X=70/Y=91 mm; the former J4/J10 overlap is removed. Both sockets now sit in a right-side strip. Adapter keying, module hole pattern, mating hardware and support height remain unverified."
+    "note": "J10 moved to X=70/Y=91 mm; the former J4/J10 overlap is removed. The adapter is an L-shaped rigid board so the 47 mm module fits while J9/J10 stay in the right leg. Adapter keying, module hole pattern, mating hardware and support height remain unverified."
   }
 }
