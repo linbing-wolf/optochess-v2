@@ -4,17 +4,17 @@
 
 这是一个使用嘉立创 EDA 专业版 CLI / Source API 驱动桌面客户端完成的开源硬件项目。目标是为光电象棋车提供一块可插拔的 STM32F407 主控载板，统一承接四路 X42S 闭环步进驱动器、CAN、树莓派 5 UART、JY901B 和扩展接口。
 
-![100 mm × 100 mm 板框俯视](releases/r3/optochess-v2-100-r3-outline.png)
+![100 mm × 100 mm 板框俯视](releases/r4/optochess-v2-module-r4-outline.png)
 
 ## 项目状态
 
 - 当前工程：`hardware/optochess-v2/optochess-v2.eprj3`
-- 当前版本：`100-r3`
+- 当前版本：`module-r4`。M144Z-M4 背装，成品 5 V 降压与 CAN 模块预留位在正面，四角 M3。
 - 板框：标称 `100 mm × 100 mm`；Gerber 轮廓中心线回读 `99.99980 × 99.99980 mm`
 - 层叠：`L1 Signal / In1 GND / In2 VBAT / L4 Signal`
 - 四路电机接口：左侧 `J5/J8`，右侧 `J6/J7`，每侧两个 XH2.54-8P
-- 当前布线：386 段走线、21 个过孔、4 块覆铜
-- 详细 DRC：从磁盘重新打开工程后为 **0 项**，见 [`drc-100-r3-reopened.json`](releases/r3/drc-100-r3-reopened.json)
+- 当前布线：248 段走线、10 个过孔、4 块覆铜
+- 详细 DRC：从磁盘重新打开工程后为 **0 项**，见 [`drc-r4-reopened.json`](releases/r4/drc-r4-reopened.json)
 - 制造文件：Gerber、BOM、坐标文件和 3D 模型均已从当前工程实际导出
 - 实物状态：排针配合、线束、CAN 模块针序、Pi 5 线序及插拔空间 **尚未验证**
 
@@ -34,8 +34,11 @@ flowchart LR
   VBAT --> M2[X42S #2]
   VBAT --> M3[X42S #3]
   VBAT --> M4[X42S #4]
-  VBAT --> BUCK[LMR51430 5 V]
-  BUCK --> LDO[TLV75533 3.3 V]
+  VBAT --> BUCK[外接 5 V 降压模块]
+  BUCK -->|LM66100| F407
+  VBAT --> PI_PWR[Pi 5 专用降压板]
+  PI_PWR --> PI
+  F407 -->|JP1-2 VCC3.3| RAIL[载板 3V3]
   F407[M144Z-M4 / STM32F407] <--> CAN[CAN2 收发器]
   CAN <--> M1
   CAN <--> M2
@@ -50,7 +53,7 @@ flowchart LR
 
 | 3D 正面 | 3D 反面 |
 |---|---|
-| ![正面](releases/r3/optochess-v2-100-r3-front.png) | ![反面](releases/r3/optochess-v2-100-r3-back.png) |
+| ![正面](releases/r4/optochess-v2-module-r4-front.png) | ![反面](releases/r4/optochess-v2-module-r4-back.png) |
 
 ## 仓库结构
 
@@ -61,7 +64,7 @@ flowchart LR
 ├── hardware/
 │   ├── optochess-v2/            # 可重新打开的 .eprj3 工程
 │   └── optochess-v2-uart-cases/ # UART A/B/C 三个可复现案例
-├── releases/r3/                 # Gerber、BOM、坐标、3D 和预览
+├── releases/                    # 各版 Gerber、BOM、坐标、3D 和预览
 └── tests/                       # 不依赖桌面客户端的网表回归测试
 ```
 
@@ -104,13 +107,11 @@ lceda-pro open --path "$PWD/hardware/optochess-v2/optochess-v2.eprj3" --headless
 
 ## 自动化流程
 
-脚本和参数说明见 [`cli/README.md`](cli/README.md)。常用顺序：
+脚本和参数说明见 [`cli/README.md`](cli/README.md)。重开后验收当前版：
 
 ```powershell
 $sid = "<sessionId>"
-lceda-pro invoke --session $sid --code-file cli/layout_100_final.js --timeout 120000
-lceda-pro invoke --session $sid --code-file cli/route_completion_100.js --timeout 900000
-lceda-pro invoke --session $sid --code-file cli/add_pours_100.js --timeout 120000
+lceda-pro invoke --session $sid --code-file cli/verify_module_carrier.js
 lceda-pro invoke --session $sid --code-file cli/save_drc_100.js --timeout 120000
 ```
 
@@ -120,7 +121,7 @@ lceda-pro invoke --session $sid --code-file cli/save_drc_100.js --timeout 120000
 foreach ($kind in "gerber", "bom", "pnp", "model") {
   lceda-pro invoke --session $sid `
     --code-file cli/export_100_review.js `
-    --args ('{"kind":"' + $kind + '","prefix":"optochess-v2-100-r3"}') `
+    --args ('{"kind":"' + $kind + '","prefix":"optochess-v2-module-r4"}') `
     --timeout 120000
 }
 ```

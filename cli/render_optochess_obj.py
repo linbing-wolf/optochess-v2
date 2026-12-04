@@ -76,5 +76,7 @@ for name, direction in (("front", [0.13, -0.48, 1]), ("back", [-0.13, -0.48, -1]
     label = {"front": "3D FRONT", "back": "3D BACK", "outline": "TOP VIEW"}[name]
     cv2.putText(image, f"optochess-v2  |  {label}  |  100 x 100 mm", (68, 58), cv2.FONT_HERSHEY_SIMPLEX, 0.91, (244, 239, 235), 2, cv2.LINE_AA)
     output = archive.with_name(f"{archive.stem.removesuffix('-model')}-{name}.png")
-    if not cv2.imwrite(str(output), image):
+    encoded, png = cv2.imencode(".png", image)
+    if not encoded:
         raise OSError(f"Could not write {output}")
+    output.write_bytes(png.tobytes())
