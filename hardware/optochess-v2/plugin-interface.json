@@ -45,16 +45,16 @@
       "reference": "J10",
       "part": "C7322161",
       "pins": [
-        { "number": 1, "net": "GND", "x": 23, "y": 84.539 },
-        { "number": 2, "net": "CAN_L", "x": 23, "y": 81.999 },
-        { "number": 3, "net": "CAN_H", "x": 23, "y": 79.459 }
+        { "number": 1, "net": "GND", "x": 70, "y": 93.539 },
+        { "number": 2, "net": "CAN_L", "x": 70, "y": 90.999 },
+        { "number": 3, "net": "CAN_H", "x": 70, "y": 88.459 }
       ]
     },
-    "moduleEnvelope": { "width": 47, "height": 14, "left": 27, "top": 69 },
+    "moduleEnvelope": { "width": 14, "height": 47, "left": 62, "top": 50 },
     "provisionalAdapterOutline": {
-      "points": [[28, 73], [88, 73], [88, 91], [62, 91], [62, 84.8], [39, 84.8], [39, 91], [28, 91]],
-      "note": "The central notch clears the trial J11 footprint at Y>=85.2. The left edge starts at X=28 so it does NOT clear J4/J10; the existing J10 at X=23 mm still conflicts with the enlarged J4 body. A rigid adapter spanning J9 and J10 is therefore NOT released until J10 or J4 is relocated and re-measured."
+      "points": [[62, 48], [88, 48], [88, 92], [76, 92], [76, 96], [62, 96]],
+      "note": "Right-side rigid strip: left edge X=62 clears J11; right section stops at Y=92 to clear J12; the X=62-76 tab reaches Y=96 to support relocated J10. The outline still needs the module's measured hole pattern and support height."
     },
-    "note": "Both carrier sockets mate vertically, but the current J10/J4 mechanical conflict blocks a rigid 70 mm adapter. The adapter model, keying, support height and mating 3-pin/5-pin hardware remain unverified."
+    "note": "J10 moved to X=70/Y=91 mm; the former J4/J10 overlap is removed. Both sockets now sit in a right-side strip. Adapter keying, module hole pattern, mating hardware and support height remain unverified."
   }
 }

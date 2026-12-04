@@ -4,19 +4,19 @@
 
 这是一个使用嘉立创 EDA 专业版 CLI / Source API 驱动桌面客户端完成的开源硬件项目。目标是为光电象棋车提供一块可插拔的 STM32F407 主控载板，统一承接四路 X42S 闭环步进驱动器、CAN、树莓派 5 UART、JY901B 和扩展接口。
 
-![100 mm × 100 mm 板框俯视](releases/r6/optochess-v2-dc-plugin-r6-outline.png)
+![100 mm × 100 mm 板框俯视](releases/r7/optochess-v2-dc-plugin-r7-outline.png)
 
 ## 项目状态
 
 - 当前工程：`hardware/optochess-v2/optochess-v2.eprj3`
-- 当前版本：`dc-plugin-r6`。M144Z-M4 背装，板边 `DC-044B-D025` 10 A / 20 V 圆孔输入，5 V 降压与 CAN 以 4P / 5P / 3P 直插接口连接适配板，四角 M3。
+- 当前版本：`dc-plugin-r7`。M144Z-M4 背装，板边 `DC-044B-D025` 10 A / 20 V 圆孔输入，5 V 降压与 CAN 以 4P / 5P / 3P 直插接口连接适配板，四角 M3。
 - 板框：标称 `100 mm × 100 mm`；Gerber 轮廓中心线回读 `99.99980 × 99.99980 mm`
 - 层叠：`L1 Signal / In1 GND / In2 VBAT / L4 Signal`
 - 四路电机接口：左侧 `J5/J8`，右侧 `J6/J7`，每侧两个 XH2.54-8P
-- 当前布线：251 段走线、12 个过孔、4 块覆铜
-- 详细 DRC：从磁盘重新打开工程后为 **0 项**，见 [`drc-r6-reopened.json`](releases/r6/drc-r6-reopened.json)
+- 当前布线：258 段走线、16 个过孔、4 块覆铜
+- 详细 DRC：从磁盘重新打开工程后为 **0 项**，见 [`drc-r7-reopened.json`](releases/r7/drc-r7-reopened.json)
 - 制造文件：Gerber、BOM、坐标文件和 3D 模型均已从当前工程实际导出
-- 实物状态：四路电机总峰值电流、配对插件座、适配板支撑高度、排针配合及线束 **尚未验证**；`J4` 与 `J10` 仍存在机械重叠，刚性 CAN 适配板暂不放行
+- 实物状态：四路电机总峰值电流、配对插件座、适配板支撑高度、排针配合及线束 **尚未验证**；`J10` 已移到右侧窄条插件区，J4/J10 机械重叠已消除
 
 ## 目标用户与场景
 
@@ -53,7 +53,7 @@ flowchart LR
 
 | 3D 正面 | 3D 反面 |
 |---|---|
-| ![正面](releases/r6/optochess-v2-dc-plugin-r6-front.png) | ![反面](releases/r6/optochess-v2-dc-plugin-r6-back.png) |
+| ![正面](releases/r7/optochess-v2-dc-plugin-r7-front.png) | ![反面](releases/r7/optochess-v2-dc-plugin-r7-back.png) |
 
 ## 仓库结构
 
@@ -113,7 +113,7 @@ lceda-pro open --path "$PWD/hardware/optochess-v2/optochess-v2.eprj3" --headless
 
 ```powershell
 $sid = "<sessionId>"
-lceda-pro invoke --session $sid --code-file cli/verify_can_plugin_interface.js
+lceda-pro invoke --session $sid --code-file cli/audit_r6.js
 lceda-pro invoke --session $sid --code-file cli/save_drc_100.js --timeout 120000
 ```
 
@@ -123,7 +123,7 @@ lceda-pro invoke --session $sid --code-file cli/save_drc_100.js --timeout 120000
 foreach ($kind in "gerber", "bom", "pnp", "model") {
   lceda-pro invoke --session $sid `
     --code-file cli/export_100_review.js `
-    --args ('{"kind":"' + $kind + '","prefix":"optochess-v2-dc-plugin-r6"}') `
+    --args ('{"kind":"' + $kind + '","prefix":"optochess-v2-dc-plugin-r7"}') `
     --timeout 120000
 }
 ```
@@ -164,8 +164,8 @@ OK
 | 四路 8P 分列左右 | `J5/J8` 左、`J6/J7` 右 | 通过 |
 | 四层叠层顺序 | `L1 / In1 GND / In2 VBAT / L4` | 通过 |
 | 详细 DRC 为 0 | 重开后 8 类检查均为 0 | 通过 |
-| Gerber/BOM/坐标非空 | `releases/r6` 中实际导出文件 | 通过 |
-| 3D 正反面 | `releases/r6` 两张 PNG | 通过 |
+| Gerber/BOM/坐标非空 | `releases/r7` 中实际导出文件 | 通过 |
+| 3D 正反面 | `releases/r7` 两张 PNG | 通过 |
 | UART A/B/C 可复现 | 案例工程、原始网表和离线回归测试 | 通过 |
 | 核心板插拔空间 | 厂商图测估算 | **待实物验证** |
 | 四路线束与载流 | 尚未实测 | **待验证** |
@@ -180,7 +180,7 @@ OK
 - M144Z-M4 两组排针中心距目前采用 `45.72 mm` 的厂商图测值，需用实物卡尺复核。
 - `J5–J8` 的 Pin 3–6 必须在 X42S_V2.0B 官方接线图与实物线束万用表中确认。
 - `J4` 的 `DC-044B-D025` 为 `10 A / 20 V` 单件额定；4S 满电 `16.8 V` 已核对，但充电器瞬态和四路电机总峰值电流未实测。
-- `J4` 本体与现有 `J10` 机械重叠；跨 `J9/J10` 的刚性 CAN 适配板必须先完成接口重排，当前不能下单。
+- `J10` 已移到右侧窄条，CAN 适配板暂定右上方外形；J11/J12 缺口和 J10 支承舌片仍需实物 3D 复核。
 - CAN 模块 RX/TX 方向、120 Ω 实际装配、四根电机线束末端波形尚未验证。
 - Raspberry Pi 5 3P 线序和使用前关闭串口控制台尚未实机验证。
 - 树莓派降压板输入连接器、总开关 DC 开断能力、XH2.54 整体载流余量尚未核实。

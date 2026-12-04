@@ -53,12 +53,19 @@ for pin_data in SPEC["buck"]["pins"]:
     pin(pin_data["x"], pin_data["y"], str(pin_data["number"]), "center")
 draw.text(point(50, 53.5), "J13: 1 VBAT | 2 GND | 3 GND | 4 5V_REG", font=small, fill="#c62828", anchor="mm")
 
-box(27, 69, 79, 83, "#ef6c00", "#fff0dc", 2)
-draw.text(point(53, 76), "CAN MODULE 47 x 14", font=font, fill="#ef6c00", anchor="mm")
+module = SPEC["can"]["moduleEnvelope"]
+box(
+    module["left"], module["top"],
+    module["left"] + module["width"], module["top"] + module["height"],
+    "#ef6c00", "#fff0dc", 2,
+)
+draw.text(
+    point(module["left"] + module["width"] / 2, module["top"] + module["height"] / 2),
+    "CAN MODULE 14 x 47", font=font, fill="#ef6c00", anchor="mm",
+)
 adapter = SPEC["can"]["provisionalAdapterOutline"]["points"]
 draw.line([point(x, y) for x, y in adapter] + [point(*adapter[0])], fill="#ef6c00", width=2)
-draw.text(point(53, 67.5), "CAN ADAPTER (PROVISIONAL)", font=small, fill="#ef6c00", anchor="mm")
-draw.text(point(40, 88.5), "J4/J10 MECHANICAL CONFLICT", font=small, fill="#c62828", anchor="lm")
+draw.text(point(75, 46.5), "RIGHT-SIDE CAN ADAPTER (PROVISIONAL)", font=small, fill="#ef6c00", anchor="mm")
 for pin_data in SPEC["can"]["logicConnector"]["pins"]:
     pin(pin_data["x"], pin_data["y"], f'{pin_data["number"]} {pin_data["net"]}', "right")
 for pin_data in SPEC["can"]["busConnector"]["pins"]:
