@@ -58,14 +58,16 @@ draw.text(point(53, 76), "CAN MODULE 47 x 14", font=font, fill="#ef6c00", anchor
 adapter = SPEC["can"]["provisionalAdapterOutline"]["points"]
 draw.line([point(x, y) for x, y in adapter] + [point(*adapter[0])], fill="#ef6c00", width=2)
 draw.text(point(53, 67.5), "CAN ADAPTER (PROVISIONAL)", font=small, fill="#ef6c00", anchor="mm")
-draw.text(point(26, 87.5), "J4 notch", font=small, fill="#ef6c00", anchor="lm")
+draw.text(point(40, 88.5), "J4/J10 MECHANICAL CONFLICT", font=small, fill="#c62828", anchor="lm")
 for pin_data in SPEC["can"]["logicConnector"]["pins"]:
     pin(pin_data["x"], pin_data["y"], f'{pin_data["number"]} {pin_data["net"]}', "right")
 for pin_data in SPEC["can"]["busConnector"]["pins"]:
     pin(pin_data["x"], pin_data["y"], f'{pin_data["number"]} {pin_data["net"]}', "left")
 
-draw.rectangle([point(16.7, 86.15), point(21.4, 92.15)], outline="#6a1b9a", width=3)
-draw.text(point(19, 94.5), "J4 DC IN", font=small, fill="#6a1b9a", anchor="ma")
+draw.rectangle([point(14.0, 82.6), point(24.0, 100.0)], outline="#6a1b9a", width=3)
+draw.text(point(19, 98.5), "J4 10A DC IN", font=small, fill="#6a1b9a", anchor="ma")
+for pin_data in SPEC["powerInput"]["pins"]:
+    pin(pin_data["x"], pin_data["y"], str(pin_data["number"]), "center")
 draw.rectangle([point(79.4, 95.5), point(83.2, 97.5)], outline="#6a1b9a", width=2)
 draw.text(point(81.3, 99), "J12 VBAT_OUT", font=small, fill="#6a1b9a", anchor="ma")
 

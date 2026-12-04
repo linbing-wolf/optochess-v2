@@ -17,6 +17,11 @@ $sid = $response.value.sessionId
 | `layout_100_final.js` | 导入原理图变更、重建 100 × 100 mm 板框、放置器件、清除旧走线和覆铜 | 会重排整板，执行前先提交或备份 |
 | `layout_module_carrier.js` | 放置 `module-r4` 的模块端子、CAN 母座和模块占位区 | 需先执行 `schematic_module_power.js` 并导入 PCB |
 | `verify_module_carrier.js` | 核对 EDA PCB 焊盘网络、主控母座层和 M3 钻孔 | 只读；失败时抛出具体位号/针号 |
+| `replace_dc_jack_schematic.js` | 把 P2 的 `J4` 从 `PJ-102BH` 换成 `DC-044B-D025` 并重画输入引线 | 会生成新的 `Unique ID`，需同步 PCB |
+| `replace_dc_jack_pcb.js` | 在 PCB 放置 10 A `J4`，设置 `Designator`、`Unique ID` 和 `1/2` 网络 | 参数 `{"uniqueId":"gge..."}` |
+| `repair_dc_jack_routing.js` | 删除穿越新 `J4` 本体的旧 VBAT/GND 走线 | 依赖已放好的 r6 `J4` |
+| `audit_r6.js` | 核对 r6 关键连接器、M3 孔和 100 mm 板框 | 只读 |
+| `export_r6_netlist.js` | 导出 Protel2 原始网表到工程目录 | 画布稳定后执行 |
 | `route_completion_100.js` | 使用布通率优先引擎，仅允许 L1/L2 走线 | 可能运行数分钟 |
 | `add_pours_100.js` | 创建 In1 GND、In2 VBAT、顶层/底层 GND 覆铜并重建 | 必须在布线后执行 |
 | `save_drc_100.js` | 保存并执行详细 DRC | 返回 8 类检查结果 |

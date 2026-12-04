@@ -1,6 +1,21 @@
 {
   "datum": "Carrier top view, origin at upper-left, X right, Y down, millimetres",
   "carrier": { "width": 100, "height": 100, "mountingHoles": [[5, 5], [95, 5], [5, 95], [95, 95]] },
+  "powerInput": {
+    "reference": "J4",
+    "carrierPart": "C3001296",
+    "manufacturerPart": "DC-044B-D025",
+    "rating": { "voltageMax": "20V", "currentMax": "10A", "batteryMax": "16.8V" },
+    "pins": [
+      { "number": 1, "net": "VBAT", "function": "centre pin positive", "x": 23.8, "y": 92.403 },
+      { "number": 2, "net": "GND", "function": "sleeve negative", "x": 14.3, "y": 92.403 },
+      { "number": 3, "net": "", "function": "switch contact, not used", "x": 23.8, "y": 87.704 },
+      { "number": 4, "net": "", "function": "switch contact, not used", "x": 14.3, "y": 87.704 },
+      { "number": 5, "net": "", "function": "mounting contact, not used", "x": 19.05, "y": 85.903 },
+      { "number": 6, "net": "", "function": "mounting contact, not used", "x": 19.05, "y": 91.905 }
+    ],
+    "note": "10A/20V part replaces PJ-102BH. 4S maximum 16.8V is below the 20V rating, but charger transients and the four-motor peak total must still be measured."
+  },
   "buck": {
     "carrierConnector": "J13",
     "carrierPart": "C7437457",
@@ -37,9 +52,9 @@
     },
     "moduleEnvelope": { "width": 47, "height": 14, "left": 27, "top": 69 },
     "provisionalAdapterOutline": {
-      "points": [[18, 73], [88, 73], [88, 91], [26, 91], [26, 85], [18, 85]],
-      "note": "Bottom-left notch clears the J4 DC jack insertion path."
+      "points": [[28, 73], [88, 73], [88, 91], [62, 91], [62, 84.8], [39, 84.8], [39, 91], [28, 91]],
+      "note": "The central notch clears the trial J11 footprint at Y>=85.2. The left edge starts at X=28 so it does NOT clear J4/J10; the existing J10 at X=23 mm still conflicts with the enlarged J4 body. A rigid adapter spanning J9 and J10 is therefore NOT released until J10 or J4 is relocated and re-measured."
     },
-    "note": "Both carrier sockets mate vertically. The adapter must carry the module 5P header and green bus terminal, with keyed orientation and measured support height."
+    "note": "Both carrier sockets mate vertically, but the current J10/J4 mechanical conflict blocks a rigid 70 mm adapter. The adapter model, keying, support height and mating 3-pin/5-pin hardware remain unverified."
   }
 }

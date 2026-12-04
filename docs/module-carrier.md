@@ -1,6 +1,6 @@
 # 成品模块载板改版
 
-> 历史记录：本页描述 `module-r4` 的短线转接方案。`dc-plugin-r5` 已改为 DC 输入和直插适配板，当前接口见 `docs/dc-plugin-revision.md` 与 `docs/module-connector-pinout.md`。
+> 历史记录：本页描述 `module-r4` 的短线转接方案。`dc-plugin-r6` 已改为 DC 输入和直插适配板，当前接口见 `docs/dc-plugin-revision.md` 与 `docs/module-connector-pinout.md`。
 
 采用用户实物图给定的模块形式。`back-mounted-layout.md` 记录板载降压方案的历史布局，本版电源原理图和机械占位以本文为准。
 

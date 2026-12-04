@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-12-05T00:00:00+08:00",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+  "parts": [
+    {
+      "code": "C1591",
+      "model": "CL10B104KB8NNNC",
+      "stock": 2720384,
+      "status": "ok"
+    },
+    {
+      "code": "C1855726",
+      "model": "TPD2E2U06DCKR",
+      "stock": 3697,
+      "status": "ok"
+    },
+    {
+      "code": "C17313",
+      "model": "MF-MSMF050-2",
+      "stock": 96174,
+      "status": "ok"
+    },
+    {
+      "code": "C160389",
+      "model": "BM03B-SRSS-TB(LF)(SN)",
+      "stock": 6967,
+      "status": "ok"
+    },
+    {
+      "code": "C40877",
+      "model": "2.54-1*6PFemale",
+      "stock": 95892,
+      "status": "ok"
+    },
+    {
+      "code": "C3001296",
+      "model": "DC-044B-D025",
+      "stock": 250,
+      "status": "ok"
+    },
+    {
+      "code": "C157972",
+      "model": "B8B-XH-A(LF)(SN)",
+      "stock": 41701,
+      "status": "ok"
+    },
+    {
+      "code": "C3323485",
+      "model": "SSW-105-01-L-S",
+      "stock": 28,
+      "status": "ok"
+    },
+    {
+      "code": "C7322161",
+      "model": "SSW-103-01-G-S",
+      "stock": 882,
+      "status": "ok"
+    },
+    {
+      "code": "C9141",
+      "model": "2.54-2*6PBent Header",
+      "stock": 2634,
+      "status": "ok"
+    },
+    {
+      "code": "C395684",
+      "model": "DB2ERC-3.81-2P-GN",
+      "stock": 12725,
+      "status": "ok"
+    },
+    {
+      "code": "C7437457",
+      "model": "IPBT-104-H1-T-S-K",
+      "stock": 160,
+      "status": "ok"
+    },
+    {
+      "code": "C2883998",
+      "model": "X6521FV-2x25-C85D32",
+      "stock": 349,
+      "status": "ok"
+    },
+    {
+      "code": "C22775",
+      "model": "0603WAF1000T5E",
+      "stock": 13917800,
+      "status": "ok"
+    },
+    {
+      "code": "C22787",
+      "model": "0603WAF1200T5E",
+      "stock": 2975067,
+      "status": "ok"
+    },
+    {
+      "code": "C717054",
+      "status": "not_found"
+    }
+  ]
+}
