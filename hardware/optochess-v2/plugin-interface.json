@@ -1,0 +1,45 @@
+{
+  "datum": "Carrier top view, origin at upper-left, X right, Y down, millimetres",
+  "carrier": { "width": 100, "height": 100, "mountingHoles": [[5, 5], [95, 5], [5, 95], [95, 95]] },
+  "buck": {
+    "carrierConnector": "J13",
+    "carrierPart": "C7437457",
+    "pins": [
+      { "number": 1, "net": "VBAT", "x": 58.715, "y": 48.999 },
+      { "number": 2, "net": "GND", "x": 62.906, "y": 48.999 },
+      { "number": 3, "net": "GND", "x": 67.094, "y": 48.999 },
+      { "number": 4, "net": "5V_REG", "x": 71.285, "y": 48.999 }
+    ],
+    "moduleEnvelope": { "width": 66, "height": 39 },
+    "provisionalAdapterOutline": { "left": 15, "top": 4, "right": 85, "bottom": 51 },
+    "note": "Adapter outline is a mechanical keepout only; module terminal positions and the mating 4-pin receptacle must be measured before fabrication."
+  },
+  "can": {
+    "logicConnector": {
+      "reference": "J9",
+      "part": "C3323485",
+      "pins": [
+        { "number": 1, "net": "GND", "x": 81.999, "y": 87.079 },
+        { "number": 2, "net": "CAN2_TX", "x": 81.999, "y": 84.539 },
+        { "number": 3, "net": "CAN2_RX", "x": 81.999, "y": 81.999 },
+        { "number": 4, "net": "GND", "x": 81.999, "y": 79.459 },
+        { "number": 5, "net": "3V3", "x": 81.999, "y": 76.919 }
+      ]
+    },
+    "busConnector": {
+      "reference": "J10",
+      "part": "C7322161",
+      "pins": [
+        { "number": 1, "net": "GND", "x": 23, "y": 84.539 },
+        { "number": 2, "net": "CAN_L", "x": 23, "y": 81.999 },
+        { "number": 3, "net": "CAN_H", "x": 23, "y": 79.459 }
+      ]
+    },
+    "moduleEnvelope": { "width": 47, "height": 14, "left": 27, "top": 69 },
+    "provisionalAdapterOutline": {
+      "points": [[18, 73], [88, 73], [88, 91], [26, 91], [26, 85], [18, 85]],
+      "note": "Bottom-left notch clears the J4 DC jack insertion path."
+    },
+    "note": "Both carrier sockets mate vertically. The adapter must carry the module 5P header and green bus terminal, with keyed orientation and measured support height."
+  }
+}

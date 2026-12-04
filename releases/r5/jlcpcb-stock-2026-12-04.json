@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-04T21:45:00+08:00",
+  "source": "https://cart.jlcpcb.com/shoppingCart/smtGood/getComponentDetail",
+  "parts": [
+    { "code": "C3095964", "model": "PJ-102BH", "stock": 33, "process": "THT", "status": "yes" },
+    { "code": "C7437457", "model": "IPBT-104-H1-T-S-K", "stock": 160, "process": "THT", "status": "yes" },
+    { "code": "C3323485", "model": "SSW-105-01-L-S", "stock": 28, "process": "THT", "status": "yes" },
+    { "code": "C7322161", "model": "SSW-103-01-G-S", "stock": 882, "process": "THT", "status": "yes" },
+    { "code": "C6825529", "model": "SSW-105-01-G-S", "stock": 0, "process": "THT", "status": "yes", "note": "Not used; replaced by C3323485." }
+  ]
+}

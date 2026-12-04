@@ -8,7 +8,7 @@ const tab = await eda.dmt_EditorControl.openDocument(page.uuid);
 if (!tab || !await eda.dmt_EditorControl.activateDocument(tab)) throw new Error("P3 unavailable");
 const components = await eda.sch_PrimitiveComponent.getAll();
 const replacements = [
-  ["J9", "SSW-105-01-G-S", "C6825529"],
+  ["J9", "SSW-105-01-L-S", "C3323485"],
   ["J10", "SSW-103-01-G-S", "C7322161"],
 ];
 const updated = [];
