@@ -15,6 +15,12 @@
 /hardware/*
 !/hardware/optochess-v2/
 !/hardware/optochess-v2/**
+!/hardware/optochess-v2-r9/
+!/hardware/optochess-v2-r9/**
+!/hardware/optochess-v2-r11-1/
+!/hardware/optochess-v2-r11-1/**
+!/hardware/optochess-v2-r11-2/
+!/hardware/optochess-v2-r11-2/**
 !/hardware/optochess-v2-uart-cases/
 !/hardware/optochess-v2-uart-cases/**
 !.github/
