@@ -1,0 +1,6 @@
+*.json -text
+*.zip -text
+*.xlsx -text
+*.mp4 -text
+*.png -text
+SHA256SUMS.txt text eol=lf

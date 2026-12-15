@@ -1,107 +1,56 @@
-# OptoChess Carrier v2 / 光电象棋车主控板
+# OptoChess｜嘉立创 EDA 接口回归工具与六层象棋车载板
 
-> 参赛话题：**#嘉立创EDA AI生态热身赛**
+**#嘉立创EDA AI生态热身赛** · 工具生态赛道 · CLI / CI
 
-这是一个使用嘉立创 EDA 专业版 CLI / Source API 驱动桌面客户端完成的开源硬件项目。目标是为光电象棋车提供一块 STM32F407 主控载板，统一承接四路 X42S 闭环步进驱动器、CAN、树莓派 5 UART、JY901B IMU、独立调试串口和扩展接口。
+当主板把 TX 和 RX 接反，铜线仍可能全部连通。OptoChess 让机器人团队在改板后直接核对每个针号的网络。它从嘉立创 EDA 文件夹工程读取 PCB，用团队确认的接口表检查变更，报告具体针号、期望网络和实际网络。
 
-## 项目状态（r12）
+**[观看 46 秒演示](docs/demo-video.md) · [下载最终工程](releases/r12/optochess-v2_copy.zip) · [制造文件](releases/r12/) · [接口定义](docs/architecture.md) · [装配前必读](docs/known-limitations.md)**
 
-- 当前工程：`hardware/optochess-v2-r12/optochess-v2.eprj3`
-- 板框：`100 mm × 100 mm`，四角 M3
-- 层叠：6 层 `Top / In1 GND / In2 Signal / In3 VBAT·5V_REG / In4 GND / Bottom`
-- 规模：25 器件、200 引脚、25 网络；PCB 含 375 段走线、25 个过孔、7 块覆铜
-- 设计核对：2026-12-07 在嘉立创 EDA 中记录 DRC 0 项、飞线 0 条，原理图与 PCB 逐引脚核对无 mismatch，依据见 `hardware/optochess-v2-r12/引脚复核-20261207.md`
-- 核心板：ALIENTEK M144Z-M4（STM32F407ZGT6）背装，JP1/JP2 为 2×25 排母
-- 电源：电池输入 `J4`（DC 5.5×2.5）、5V 输入 `J13`（DC 5.5×2.1）、电池输出 `J12`（DC 5.5×2.5，供 Pi 5 降压板）；外置宽压转 5V 模块经 `J13` 供电，`U3` LM66100 防止反灌到 STM32 5V 输入
-- 制造文件：r12 的 Gerber、BOM、坐标与 3D 模型尚未从 r12 重新导出，`releases/` 最新为 r8，不代表 r12
-- 实物状态：未焊接、未上电，未做电机载流、CAN 通信、树莓派 UART 与 IMU 实测，详见 `docs/known-limitations.md`
+| 主板正面 | 核心板安装面 |
+|---|---|
+| ![正面](releases/r12/optochess-r12-front.png) | ![反面](releases/r12/optochess-r12-back.png) |
 
-## r12 主要改动
+## 三步复现
 
-- 修正 8 处 JP1/JP2 网络针号错接（PA2、PA4、CAN2_TX/RX、USART2 TX/RX、USART3 TX/RX）
-- 新增 `J16` 独立调试串口（JST XH 2.54 4P，USART1，PB6/PB7），不占用树莓派 USART3 与 IMU USART2
-- 板层由 4 层改为 6 层，GND 与电源分层布置；清理 7 段死支路与 4 个孤立过孔
-- BOM 见 `hardware/optochess-v2-r12/BOM-r11-4-极限.csv`（16 行，含 J16）
+安装 Git 和 Python 3.10 或更高版本，确保 `python --version` 显示 Python 3。离线工具只用标准库，无需账号、模型密钥或 EDA 客户端。
 
-## 目标用户与场景
-
-目标用户是光电象棋车参赛队和类似的多电机移动机器人开发者。现有方案把四台 X42S 驱动、视觉上位机、惯性传感器和电源分散连接，调试时容易出现线束错接、供电回流路径不清和接口不可插拔的问题。本载板把电源、CAN、UART 和扩展 GPIO 集中到一块 6 层板上。
-
-摄像头通过 Raspberry Pi 5 CSI 直连，图像不经过 F407。Pi 5 与 F407 只通过 3.3 V UART 交换比赛状态与识别结果。
-
-## 功能框图
-
-```mermaid
-flowchart LR
-  BAT[电池 DC 输入 J4] --> VBAT[VBAT 分配]
-  VBAT --> M1[X42S 接口 J5-J8]
-  VBAT --> PI_PWR[Pi 5 降压板 J12]
-  PI_PWR --> PI[Raspberry Pi 5]
-  WIDE[外置宽压转 5V] --> J13[5V 输入 J13]
-  J13 -->|LM66100 U3| F407[STM32F407 M144Z-M4]
-  F407 -->|JP1-2 3V3| RAIL[载板 3V3]
-  F407 -->|CAN2| CANM[CAN 适配板 J9/J10/J14/J15]
-  CANM --> M1
-  PI <-->|3P UART J1 / USART3| F407
-  IMU[JY901B] <-->|USART2| F407
-  DBG[3.3V TTL 调试器] <-->|USART1 J16| F407
-  F407 --> EXP[2x6 扩展口 J11]
+```sh
+git clone --branch r12 https://github.com/linbing-wolf/optochess-v2.git
+cd optochess-v2
+python cli/demo_r12.py
 ```
 
-## 安装与环境
+| 案例 | 在同一次运行中执行的操作 | 预期结果 |
+|---|---|---|
+| A 正常 | 读取 PCB1 的 25 个器件、200 个逻辑引脚 | J1-1 为 F407_TX，J1-3 为 F407_RX，`diff=0` |
+| B 错接 | 只在内存交换 J1-1 和 J1-3 | `diff=2`，两行分别给出期望与实际网络 |
+| C 恢复 | 再次交换相同两脚，重新比对全表 | 两脚恢复，`diff=0` |
 
-### 必需
-
-- Windows 10/11
-- 嘉立创 EDA 专业版桌面客户端 `4.1.123.e61f456f` 或兼容版本
-- `lceda-pro` CLI，与桌面客户端版本一致
-- Python 3.10+，用于运行测试
-
-### 环境检查
-
-```powershell
-lceda-pro doctor
-```
-
-期望返回 `connected: true`、`versionMatch: true`。
-
-## 运行与预期结果
-
-### 离线测试（不依赖桌面客户端）
-
-```powershell
+```sh
+python cli/check_board.py
 python -m unittest discover -s tests -v
 ```
 
-预期输出 `Ran 4 tests ... OK`。这些测试覆盖 3 个 UART 回归案例和重开稳定性，不代表整板验证。
+首条预期 `25 components / 200 logical pins / 0 differences`。第二条预期 `Ran 7 tests` 和 `OK`，含三项 r12 测试、四项历史 UART 网表测试。历史案例的 JP2-26/27 已在 r12 改至 **JP2-28/29**。复现旧案例仅用于观察变更。
 
-### 工程打开（嘉立创 EDA 桌面客户端）
+## 用到其他工程
 
-```powershell
-lceda-pro open --path "$PWD/hardware/optochess-v2-r12/optochess-v2.eprj3" --headless true
+选择同格式的单板 `.epcb2`，把经人工确认的接口写成 UTF-8 JSON。例如 `{"J16":"- USART1_TX USART1_RX GND"}` 表示从 1 脚起依次检查，`-` 要求该针存在且为空网，`*` 跳过该位置。只核查该接口可用以下命令。
+
+```sh
+python cli/check_board.py path/to/board.epcb2 --contract pins.json --partial
 ```
 
-返回 `sessionId` 后可用 `lceda-pro invoke --session <sessionId> --code-file <脚本>` 操作工程。
+默认全表检查，缺针、多针或网络不符返回非零退出码。工具支持从 1 起顺排的数字针号，按对象的 ticket 处理更新和删除，同针多焊盘必须同网。当前仅验证过嘉立创专业版 4.1.123 的本项目格式。基准表需独立审核，工具无法识别基准本身的错误。开发时使用 Codex 协助编写脚本与核查输出，运行时不调用模型。
 
-## 验证记录
+## 目标验收表
 
-| 项目 | 结果 | 依据 |
+| 目标 | 本版结果 | 证据 |
 |---|---|---|
-| 离线测试 | 4 项通过 | `tests/` |
-| 引脚对照 | JP1/JP2 与 M144Z-M4 官方针号一致，8 处错接已修正 | `hardware/optochess-v2-r12/引脚复核-20261207.md` |
-| DRC / 飞线 | 2026-12-07 记录 0 项 / 0 条 | 同上 |
-| 制造文件 | 未从 r12 导出 | 待重新打开工程后导出 |
-| 实物测试 | 未进行 | `docs/known-limitations.md` |
+| 在提交时发现接口错接 | 复现 A/B/C，缺失空网针也能检出 | [测试](tests/test_board.py) · [CI](.github/workflows/validate.yml) |
+| 提供可编辑的实际项目 | 100 × 100 mm 六层主板、单页原理图、CAN 适配板 | [工程](hardware/optochess-v2-r12/) · [针号纠错](hardware/optochess-v2-r12/引脚复核-20261207.md) |
+| 两板分别检查 | 两板均 DRC 0、飞线 0 | [主板](releases/r12/main-drc.json) · [适配板](releases/r12/can-drc.json) |
+| 提供制造数据 | 两板 Gerber，主板 BOM、坐标和三维模型 | [导出与校验](releases/r12/README.md) |
+| 验证装车功能 | 线束、供电、通信及载流尚无实测结论 | [验收记录](docs/acceptance.md) |
 
-## 仓库结构
-
-```text
-.
-├── cli/                         # 嘉立创 EDA CLI 自动化脚本
-├── docs/                        # 架构、验收、限制与参赛材料
-├── hardware/
-│   ├── optochess-v2-r12/        # 当前版 r12 工程、BOM、引脚复核
-│   └── optochess-v2-uart-cases/ # UART A/B/C 三个可复现案例
-├── releases/                    # r3–r8 历史制造文件
-└── tests/                       # 不依赖桌面客户端的回归测试
-```
+工程入口为 `hardware/optochess-v2-r12/optochess-v2.eprj3`，请保留同目录下所有子文件夹。`releases/r3` 至 `r7` 和旧版插件说明仅供追溯。参见[参赛说明](docs/contest-requirements.md)与 [MIT 许可证](LICENSE)。

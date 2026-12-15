@@ -12,6 +12,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run UART regression tests
+      - name: Check the board and exercise fault recovery
+        run: |
+          python cli/check_board.py
+          python cli/demo_r12.py
+      - name: Run board and UART regression tests
         run: python -m unittest discover -s tests -v
 

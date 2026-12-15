@@ -1,5 +1,7 @@
 # dc-plugin-r7 插件与逐脚定义
 
+此页仅供追溯。r12 接线见[接口说明](architecture.md)。
+
 载板针号取自嘉立创 EDA 工程 `hardware/optochess-v2/optochess-v2.eprj3` 的 PCB 焊盘网络。模块侧只使用商品图能确认的端子名称；没有实物尺寸的部分明确标为待确认。
 
 接口俯视图见 [`dc-plugin-interface.png`](dc-plugin-interface.png)。红色圆点是载板针位，虚线框是适配板暂定外形。
