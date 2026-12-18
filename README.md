@@ -33,6 +33,18 @@ python -m unittest discover -s tests -v
 
 首条预期 `25 components / 200 logical pins / 0 differences`。第二条预期 `Ran 7 tests` 和 `OK`，含三项 r12 测试、四项历史 UART 网表测试。历史案例的 JP2-26/27 已在 r12 改至 **JP2-28/29**。复现旧案例仅用于观察变更。
 
+## 回放真实改板记录
+
+在上面完整克隆的仓库内运行 `python cli/replay_history.py`。直接下载 ZIP 不含 Git 历史，浅克隆请先执行 `git fetch --unshallow`。
+
+| 输入 | 逻辑引脚 | 与 r12 基准的差异 |
+|---|---:|---:|
+| [改板前](https://github.com/linbing-wolf/optochess-v2/commit/498721f013903673893491580c77097ca10c4271) | 196 | 22 |
+| [引脚修正并增加 J16](https://github.com/linbing-wolf/optochess-v2/commit/6374daff5c04d7c46435428c1a3da0021189a49c) | 200 | 0 |
+| 当前主板 | 200 | 0 |
+
+脚本用 `git show` 提取两版原始 PCB，在临时目录逐针比较，不切换分支。以 `CAN2_TX` 为例，信号从 JP1-21 移到 JP1-23，旧针释放、新针接入各产生一处差异。八条网络共涉及 16 个针位，另外六处来自新增的 J16 四针和 JP2 上的两条串口信号。后六处是计划内变更。脚本检查差异总数和具体变更范围，结果异常时以非零状态退出。
+
 ## 用到其他工程
 
 选择同格式的单板 `.epcb2`，把经人工确认的接口写成 UTF-8 JSON。例如 `{"J16":"- USART1_TX USART1_RX GND"}` 表示从 1 脚起依次检查，`-` 要求该针存在且为空网，`*` 跳过该位置。只核查该接口可用以下命令。
