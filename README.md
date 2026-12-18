@@ -1,8 +1,10 @@
-# OptoChess｜嘉立创 EDA 接口回归工具与六层象棋车载板
+# OptoChess｜AI Agent 驱动的六层象棋车主控板
 
-**#嘉立创EDA AI生态热身赛** · 工具生态赛道 · CLI / CI
+**#嘉立创EDA AI生态热身赛** · AI Agent 赛道
 
-当主板把 TX 和 RX 接反，铜线仍可能全部连通。OptoChess 让机器人团队在改板后直接核对每个针号的网络。它从嘉立创 EDA 文件夹工程读取 PCB，用团队确认的接口表检查变更，报告具体针号、期望网络和实际网络。
+作品主体是一块 100 × 100 mm 六层 STM32F407 光电象棋车主控载板，承接四路 X42S 闭环步进电机、CAN 适配板、树莓派 5 UART、JY901B IMU、独立调试串口与 2×6 扩展口。它由 Codex 中的 AI Agent 通过 `lceda-pro` CLI / Source API 驱动嘉立创 EDA 专业版完成改版：调整六层叠层、修正 8 处核心板引脚错接、新增 J16 调试串口、清理悬空走线并重新导出制造数据。
+
+改板后，TX/RX 接反仍可能让铜线全部连通，因此项目附带一个接口回归脚本：从嘉立创 EDA 工程读取 PCB，按审核过的针脚表报告具体针号、期望网络与实际网络。它是复核辅证，不取代主控板本身。
 
 **[观看 46 秒演示](docs/demo-video.md) · [下载最终工程](releases/r12/optochess-v2_copy.zip) · [制造文件](releases/r12/) · [接口定义](docs/architecture.md) · [装配前必读](docs/known-limitations.md)**
 
@@ -33,6 +35,16 @@ python -m unittest discover -s tests -v
 
 首条预期 `25 components / 200 logical pins / 0 differences`。第二条预期 `Ran 7 tests` 和 `OK`，含三项 r12 测试、四项历史 UART 网表测试。历史案例的 JP2-26/27 已在 r12 改至 **JP2-28/29**。复现旧案例仅用于观察变更。
 
+## AI Agent 开发记录
+
+| 项目 | 内容 |
+|---|---|
+| 模型厂商 / 模型 | OpenAI / Codex，本机配置模型 `codex/gpt-6.3-astra` |
+| Agent 操作接口 | `lceda-pro` CLI / Source API，嘉立创 EDA 专业版 `4.1.123` |
+| 实际产出 | r12 六层主板与 CAN 适配板、单页原理图，以及 `releases/r12/` 的 Gerber、BOM、坐标、3D 模型与 DRC 返回记录 |
+| 可复核证据 | [r12 提交历史](https://github.com/linbing-wolf/optochess-v2/commits/r12/)、[引脚复核](hardware/optochess-v2-r12/引脚复核-20261207.md)、[EDA 检查脚本](cli/verify_r12.js)、[自动化测试](.github/workflows/validate.yml) |
+| 复现边界 | 仓库保存脚本、提交与导出结果；未保存模型对话原文或可重放提示词，也未做多厂商模型兼容实测。下方命令检验结果，不需要调用模型 |
+
 ## 回放真实改板记录
 
 在上面完整克隆的仓库内运行 `python cli/replay_history.py`。直接下载 ZIP 不含 Git 历史，浅克隆请先执行 `git fetch --unshallow`。
@@ -57,8 +69,9 @@ python cli/check_board.py path/to/board.epcb2 --contract pins.json --partial
 
 ## 目标验收表
 
-| 目标 | 本版结果 | 证据 |
+| 目标（AI Agent 驱动改版） | 本版结果 | 证据 |
 |---|---|---|
+| 用 Agent 完成六层主控板迭代 | 4 层改 6 层；8 处引脚纠错、新增 J16、清理死支路 | [引脚复核](hardware/optochess-v2-r12/引脚复核-20261207.md) · [提交历史](https://github.com/linbing-wolf/optochess-v2/commits/r12/) |
 | 在提交时发现接口错接 | 复现 A/B/C，缺失空网针也能检出 | [测试](tests/test_board.py) · [CI](.github/workflows/validate.yml) |
 | 提供可编辑的实际项目 | 100 × 100 mm 六层主板、单页原理图、CAN 适配板 | [工程](hardware/optochess-v2-r12/) · [针号纠错](hardware/optochess-v2-r12/引脚复核-20261207.md) |
 | 两板分别检查 | 两板均 DRC 0、飞线 0 | [主板](releases/r12/main-drc.json) · [适配板](releases/r12/can-drc.json) |

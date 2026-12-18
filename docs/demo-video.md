@@ -2,6 +2,8 @@
 
 **#嘉立创EDA AI生态热身赛**
 
+选题按 AI Agent 赛道申报，作品主体是 Agent 驱动的六层主控板；本片目前只演示改板后的接口复核辅证，不含 Agent 改板会话录屏，评审前建议补录。
+
 [在线播放或下载 MP4](https://raw.githubusercontent.com/linbing-wolf/optochess-v2/r12/releases/r12/demo.mp4) · [仓库文件](../releases/r12/demo.mp4)
 
 机器人团队改板时，如何发现一对布线完整、方向却接反的串口？本片用真实六层载板、导出的三维模型和脚本运行输出，演示针号核查、故障注入和恢复。全程中文字幕，无声。画面按实际命令输出分步编排，未演示实物通电。
