@@ -23,6 +23,8 @@
 !/hardware/optochess-v2-r11-2/**
 !/hardware/optochess-v2-uart-cases/
 !/hardware/optochess-v2-uart-cases/**
+!agent-runs/
+!agent-runs/**
 !.github/
 !.github/**
 __pycache__/

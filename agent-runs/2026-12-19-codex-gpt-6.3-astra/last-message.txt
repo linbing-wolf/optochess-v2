@@ -1,0 +1,24 @@
+主人，故障已修复，**200 个逻辑引脚全部通过验证，差异为 0** 汪！
+
+### 1. 故障定位
+
+| 位号 | 针号 | 修复前网络 | 修复后网络（基准） |
+|---|---|---|---|
+| J1 | 1 | `F407_RX` | `F407_TX` |
+| J1 | 3 | `F407_TX` | `F407_RX` |
+
+### 2. 根因与修复方法
+
+J1 的串口 TX、RX 网络分配颠倒。直接修正 `sandbox/pcb1.epcb2` 第 1967、1969 行的 `PAD_NET` 记录，仅修改两个字节。
+
+### 3. 验证结果
+
+```powershell
+python -B cli/check_board.py sandbox/pcb1.epcb2 --contract tests/r12.json
+```
+
+```text
+25 components / 200 logical pins / 0 differences
+```
+
+**验证通过，退出码为 0。** 全程离线，仅修改指定 PCB 文件，未创建其他文件汪。

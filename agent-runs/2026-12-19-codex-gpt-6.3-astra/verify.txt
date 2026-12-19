@@ -1,0 +1,4 @@
+candidate pins: 200
+contract differences: 0
+pins differing from reference: none
+candidate_sha256: 89f4ae826d98b63f71113cc0057873b8da0968c34f1421bf8599fe5ff821d324

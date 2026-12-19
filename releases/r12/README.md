@@ -9,6 +9,8 @@
 | [BOM](optochess-r12-bom.xlsx) / [坐标](optochess-r12-pnp.xlsx) | 主板原始导出，16 组物料、25 个位号。J12、U3 有采购冲突待复核 |
 | [OBJ 与 MTL](optochess-r12-model.zip) | 主板模型，部分器件模型可能缺失 |
 | [主板检查](main-drc.json) / [CAN 检查](can-drc.json) | CLI 原始结果，按 UUID 区分 |
+| [演示视频](demo.mp4) | 83 秒，AI Agent 真实运行记录回放 + EDA 导出板卡视图，非连续桌面录屏 |
+| [Agent 运行归档](../../agent-runs/README.md) | 真实非交互模型修复 J1 故障的提示词、原始事件、修复板与独立校验 |
 | [校验和](SHA256SUMS.txt) | 二进制交付文件与检查返回值的 SHA-256 |
 
 ## 重跑 EDA 检查

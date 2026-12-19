@@ -2,11 +2,11 @@
 
 **#嘉立创EDA AI生态热身赛** · AI Agent 赛道
 
-作品主体是一块 100 × 100 mm 六层 STM32F407 光电象棋车主控载板，承接四路 X42S 闭环步进电机、CAN 适配板、树莓派 5 UART、JY901B IMU、独立调试串口与 2×6 扩展口。它由 Codex 中的 AI Agent 通过 `lceda-pro` CLI / Source API 驱动嘉立创 EDA 专业版完成改版：调整六层叠层、修正 8 处核心板引脚错接、新增 J16 调试串口、清理悬空走线并重新导出制造数据。
+作品主体是一块 100 × 100 mm 六层 STM32F407 光电象棋车主控载板，承接四路 X42S 闭环步进电机、CAN 适配板、树莓派 5 UART、JY901B IMU、独立调试串口与 2×6 扩展口。它由 Codex 中的 AI Agent 通过 `lceda-pro` CLI / Source API 驱动嘉立创 EDA 专业版完成改版：调整六层叠层、修正 8 处核心板引脚错接、新增 J16 调试串口、清理悬空走线并重新导出制造数据。仓库归档了一次[真实的非交互 Agent 故障修复运行](agent-runs/README.md)，包含原始事件、提示词、修复结果与独立复验。
 
 改板后，TX/RX 接反仍可能让铜线全部连通，因此项目附带一个接口回归脚本：从嘉立创 EDA 工程读取 PCB，按审核过的针脚表报告具体针号、期望网络与实际网络。它是复核辅证，不取代主控板本身。
 
-**[观看 46 秒演示](docs/demo-video.md) · [下载最终工程](releases/r12/optochess-v2_copy.zip) · [制造文件](releases/r12/) · [接口定义](docs/architecture.md) · [装配前必读](docs/known-limitations.md)**
+**[观看 83 秒演示](docs/demo-video.md) · [Agent 真实运行记录](agent-runs/README.md) · [下载最终工程](releases/r12/optochess-v2_copy.zip) · [制造文件](releases/r12/) · [接口定义](docs/architecture.md) · [装配前必读](docs/known-limitations.md)**
 
 | 主板正面 | 核心板安装面 |
 |---|---|
@@ -33,17 +33,30 @@ python cli/check_board.py
 python -m unittest discover -s tests -v
 ```
 
-首条预期 `25 components / 200 logical pins / 0 differences`。第二条预期 `Ran 7 tests` 和 `OK`，含三项 r12 测试、四项历史 UART 网表测试。历史案例的 JP2-26/27 已在 r12 改至 **JP2-28/29**。复现旧案例仅用于观察变更。
+首条预期 `25 components / 200 logical pins / 0 differences`。第二条预期 `Ran 10 tests` 和 `OK`，含三项 r12 测试、四项历史 UART 网表测试、三项 Agent 运行记录测试。历史案例的 JP2-26/27 已在 r12 改至 **JP2-28/29**。复现旧案例仅用于观察变更。
 
 ## AI Agent 开发记录
 
 | 项目 | 内容 |
 |---|---|
-| 模型厂商 / 模型 | OpenAI / Codex，本机配置模型 `codex/gpt-6.3-astra` |
+| 模型厂商 / 模型 | OpenAI / Codex，本机配置模型 `codex/gpt-6.3-astra`；`codex-cli 0.177.4` |
 | Agent 操作接口 | `lceda-pro` CLI / Source API，嘉立创 EDA 专业版 `4.1.123` |
 | 实际产出 | r12 六层主板与 CAN 适配板、单页原理图，以及 `releases/r12/` 的 Gerber、BOM、坐标、3D 模型与 DRC 返回记录 |
 | 可复核证据 | [r12 提交历史](https://github.com/linbing-wolf/optochess-v2/commits/r12/)、[引脚复核](hardware/optochess-v2-r12/引脚复核-20261207.md)、[EDA 检查脚本](cli/verify_r12.js)、[自动化测试](.github/workflows/validate.yml) |
-| 复现边界 | 仓库保存脚本、提交与导出结果；未保存模型对话原文或可重放提示词，也未做多厂商模型兼容实测。下方命令检验结果，不需要调用模型 |
+| 复现边界 | 仓库保存一次真实非交互运行的提示词、JSONL 原始事件、最后答复、修复后 PCB 与独立校验；离线复核不需要模型。重跑 Agent 需要已登录相同模型渠道的 `codex` CLI；未做多厂商兼容实测 |
+
+## Agent 复现运行记录
+
+[2026-12-19 运行归档](agent-runs/README.md) 在隔离工作区中对 r12 主板副本注入 `J1-1` / `J1-3` UART 对调故障，再调用 `codex exec -m codex/gpt-6.3-astra` 独立诊断、修复并复验。
+
+| 阶段 | 真实记录 |
+|---|---|
+| 修复前 | `25 components / 200 logical pins / 2 differences`：`J1-1 expected F407_TX, got F407_RX`；`J1-3 expected F407_RX, got F407_TX` |
+| 模型修复 | 定位 `sandbox/pcb1.epcb2` 的 J1 `PAD_NET` 两处记录并交换网络名，只修改该文件 |
+| 模型复验 | 同一检查器输出 `25 components / 200 logical pins / 0 differences`，退出码 0，耗时 146.28 秒 |
+| 独立复核 | `verify_repair.py` 对照 r12 参考：200 个逻辑引脚 0 个接口差异；原始事件与哈希见归档 |
+
+离线复核运行 `python -m unittest discover -s tests -v`（现为 10 项，其中三项验证归档日志、输入哈希和修复板）。重跑真实模型见 [`agent-runs/README.md`](agent-runs/README.md)；该次运行只验证接口故障修复，不代表实物上电或整车测试。
 
 ## 回放真实改板记录
 
@@ -72,6 +85,7 @@ python cli/check_board.py path/to/board.epcb2 --contract pins.json --partial
 | 目标（AI Agent 驱动改版） | 本版结果 | 证据 |
 |---|---|---|
 | 用 Agent 完成六层主控板迭代 | 4 层改 6 层；8 处引脚纠错、新增 J16、清理死支路 | [引脚复核](hardware/optochess-v2-r12/引脚复核-20261207.md) · [提交历史](https://github.com/linbing-wolf/optochess-v2/commits/r12/) |
+| 可复现 Agent 故障修复 | 注入 J1 两脚对调；模型诊断修复后 200 针 0 差异 | [运行记录](agent-runs/README.md) · [归档测试](tests/test_agent_run.py) |
 | 在提交时发现接口错接 | 复现 A/B/C，缺失空网针也能检出 | [测试](tests/test_board.py) · [CI](.github/workflows/validate.yml) |
 | 提供可编辑的实际项目 | 100 × 100 mm 六层主板、单页原理图、CAN 适配板 | [工程](hardware/optochess-v2-r12/) · [针号纠错](hardware/optochess-v2-r12/引脚复核-20261207.md) |
 | 两板分别检查 | 两板均 DRC 0、飞线 0 | [主板](releases/r12/main-drc.json) · [适配板](releases/r12/can-drc.json) |

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-19",
+  "date_utc_offset": "+08:00",
+  "vendor": "OpenAI",
+  "agent_host": "Codex CLI",
+  "codex_cli": "codex-cli 0.177.4",
+  "model": "codex/gpt-6.3-astra",
+  "provider_profile": "magpie (local Codex config)",
+  "os": "Windows",
+  "sandbox": "workspace-write",
+  "ephemeral": true,
+  "thread_id": "01a28a55-0666-73f2-9bdb-145d07e9bb6e",
+  "exit_code": 0,
+  "elapsed_seconds": 146.28,
+  "usage": {
+    "input_tokens": 149810,
+    "cached_input_tokens": 127882,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 659,
+    "reasoning_output_tokens": 0
+  },
+  "input_sha256": "c1b081124992c17f4dfc3808d7d5ecda95a11b2c58715584ddc057f2cef358e5",
+  "repaired_sha256": "89f4ae826d98b63f71113cc0057873b8da0968c34f1421bf8599fe5ff821d324",
+  "independent_verification": {
+    "logical_pins": 200,
+    "contract_differences": 0,
+    "pins_differing_from_reference": []
+  },
+  "task": "diagnose and repair injected J1 UART pin swap in isolated PCB copy",
+  "raw_events": "events.jsonl",
+  "prompt": "prompt.txt",
+  "repaired_archive": "repaired.zip"
+}
